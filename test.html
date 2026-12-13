@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Base scratch test</title>
+
+  <!-- Google Fonts: <link> + preconnect, NOT @import.
+       preconnect starts the TLS handshake in parallel with the CSS
+       download; crossorigin is required for gstatic (CORS font fetch). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Order matters: tokens defines variables, base consumes them. -->
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <main id="main" style="padding: var(--space-7);">
+    <p style="font-size: var(--text-eyebrow); text-transform: uppercase;
+              letter-spacing: var(--tracking-wide);
+              color: var(--color-emphasis); font-weight: var(--weight-semibold);">
+      Base test
+    </p>
+
+    <h1 class="text-hero">Built for 90% humidity.</h1>
+
+    <h2 style="margin-top: var(--space-6)">Section heading (h2)</h2>
+
+    <div class="prose" style="margin-top: var(--space-4)">
+      <p>
+        This paragraph tests line-height, the 68ch measure cap, and the body
+        font. It should break at a comfortable reading column, not run the
+        full width of the window. Long unbrokenstringslikeaverylongurlthat
+        cannotwrap should still break rather than overflow.
+      </p>
+    </div>
+
+    <h3 style="margin-top: var(--space-6)">Sub-heading (h3)</h3>
+
+    <p style="margin-top: var(--space-3)">
+      This is a <a href="#">text link</a> — deep teal, underlined on hover.
+    </p>
+
+    <p style="margin-top: var(--space-4)">
+      <label for="test-input">Focus ring test:</label><br>
+      <input
+        id="test-input"
+        type="text"
+        placeholder="Tab here — should show orange ring"
+        style="margin-top: var(--space-2); padding: var(--space-3);
+               border: 1px solid var(--color-border);
+               border-radius: var(--radius-sm); background: #fff;" />
+    </p>
+
+    <p style="margin-top: var(--space-4);">
+      <span class="visually-hidden">This text is announced by screen readers only.</span>
+      <em>(The hidden span above should not be visible — but a screen reader reads it.)</em>
+    </p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shop — Monsoon</title>
+  <meta name="description" content="Ten pieces engineered for the wet tropics. Filter by Run, Train, Court, Recovery." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="site-brand">Monsoon</a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a class="site-nav__link" href="shop.html" aria-current="page">Shop</a>
+        <a class="site-nav__link" href="lookbook.html">Lookbook</a>
+        <a class="site-nav__link" href="about.html">Story</a>
+        <a class="site-nav__link" href="contact.html">Contact</a>
+      </nav>
+      <div class="site-header__actions">
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <span aria-hidden="true">☰</span>
+        </button>
+        <button class="cart-trigger" aria-label="Open cart" aria-haspopup="dialog" data-cart-open>
+          Cart <span class="cart-trigger__count" data-cart-count>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container section">
+    <div class="section__head">
+      <p class="eyebrow">All pieces</p>
+      <h1>The shop</h1>
+      <p>Ten pieces across Run, Train, Court and Recovery. Every one carries a conditions spec.</p>
+    </div>
+
+    <div class="shop-toolbar">
+      <div class="filter-group" role="group" aria-label="Filter by category">
+        <button class="filter-chip" data-category="all" aria-pressed="true">All</button>
+        <button class="filter-chip" data-category="run" aria-pressed="false">Run</button>
+        <button class="filter-chip" data-category="train" aria-pressed="false">Train</button>
+        <button class="filter-chip" data-category="court" aria-pressed="false">Court</button>
+        <button class="filter-chip" data-category="recovery" aria-pressed="false">Recovery</button>
+      </div>
+      <label class="sort-select">
+        <span>Sort</span>
+        <select id="sort-select">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="newest">Newest</option>
+        </select>
+      </label>
+    </div>
+
+    <p class="shop-count" id="shop-count" role="status" aria-live="polite">…</p>
+
+    <div class="product-grid" id="shop-grid"></div>
+
+    <div class="empty-state" id="shop-empty" hidden>
+      <h3>No pieces match that filter.</h3>
+      <p style="color: var(--color-text-muted); margin-top: var(--space-2);">
+        Try another category, or <a href="shop.html">view everything</a>.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <p class="site-footer__brand">Monsoon</p>
+          <p class="site-footer__tagline">
+            Performance gear engineered for 32°C and 90% humidity. Tested in Colombo, Kandy and the Knuckles Range.
+          </p>
+        </div>
+        <div>
+          <p class="site-footer__col-title">Shop</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="shop.html?category=run">Run</a></li>
+            <li><a href="shop.html?category=train">Train</a></li>
+            <li><a href="shop.html?category=court">Court</a></li>
+            <li><a href="shop.html?category=recovery">Recovery</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__col-title">Brand</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="about.html">Story</a></li>
+            <li><a href="lookbook.html">Lookbook</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__col-title">Contact</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="contact.html">Enquiries</a></li>
+            <li><a href="contact.html#faq">FAQs</a></li>
+            <li><a href="#">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>© 2025 Monsoon. A fictional brand, built as a portfolio project.</p>
+        <p>Colombo · Sri Lanka</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="assets/js/ui.js"></script>
+  <script type="module">
+    import { initShop } from './assets/js/pages/shop.js';
+    initShop();
+  </script>
+</body>
+</html>

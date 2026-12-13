@@ -1,0 +1,206 @@
+/* ==========================================================================
+   MONSOON — base.css
+   Loaded AFTER tokens.css. Everything else loads after this.
+   Provides: reset, typography defaults, focus ring, skip link,
+   screen-reader-only utility, reduced-motion guard.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------
+   1. MODERN RESET
+   Minimal on purpose. We neutralise the browser inconsistencies that
+   actually bite us and keep the rest.
+   ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;  /* stop iOS from inflating text */
+  scroll-behavior: smooth;         /* in-page anchors animate (disabled
+                                       by reduced-motion below) */
+}
+
+body {
+  min-height: 100dvh;              /* dvh > vh: accounts for mobile
+                                       browser chrome (address bar) */
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Media: never overflow, never leave a layout gap */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Form controls: inherit our typography. Without this, inputs
+   default to 13px Arial and feel foreign to the rest of the page. */
+input, button, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Only strip list markers when <ul> is used for layout, not content.
+   role="list" is a screen-reader safeguard — Safari sometimes drops
+   list semantics when list-style is none. */
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+/* Long words / URLs must break rather than overflow */
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+/* ------------------------------------------------------------------
+   2. TYPOGRAPHY DEFAULTS
+   Headings use the display font. Body uses Inter.
+   NOTE: h1 defaults to the h2 SIZE — not the hero size. Semantic
+   level and visual size are separate decisions. Apply .text-hero
+   to an h1 when it should render as the opening statement.
+   ------------------------------------------------------------------ */
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;  /* breaks headings evenly across lines */
+}
+
+h1, h2 { font-size: var(--text-h2); }
+h3 {
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-normal);
+}
+
+/* The giant statement size, applied deliberately, never by default. */
+.text-hero {
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  font-size: var(--text-hero);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;  /* avoids single-word orphan lines where supported */
+}
+
+/* Long-form prose — constrain line length. :where() = zero specificity,
+   so any component class can override without a fight. */
+.prose :where(p, ul, ol, blockquote) {
+  max-width: var(--measure);
+}
+
+a {
+  color: var(--color-emphasis);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+}
+
+/* Brand selection colour */
+::selection {
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+
+/* ------------------------------------------------------------------
+   3. ACCESSIBILITY PRIMITIVES
+   These are the reason base.css exists. Every component uses them.
+   ------------------------------------------------------------------ */
+
+/* FOCUS RING — :focus-visible (not :focus) shows only for keyboard
+   navigation, not for mouse clicks. This is the browser's heuristic
+   and it's what WCAG 2.4.7 expects. Mouse users see nothing; keyboard
+   users always see a ring. */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* SKIP LINK — first focusable element in the page. Off-screen until
+   focused, then slides in. Lets keyboard users jump past the header
+   nav to main content. WCAG 2.4.1 (Bypass Blocks). */
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: var(--z-skip);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  transform: translateY(-200%);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* VISUALLY HIDDEN — present for screen readers, invisible to sighted
+   users, and still focusable. Use case: a <label> for a search input
+   that's visually represented by an icon. Do NOT use display:none
+   (hides from SRs too) or opacity:0 (leaves a gap). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------------------------------------------
+   4. REDUCED MOTION
+   Users who've enabled "reduce motion" in their OS get near-instant
+   transitions. We don't remove motion entirely (layout depends on
+   it), just collapse the duration. WCAG 2.3.3.
+   ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

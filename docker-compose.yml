@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: monsoon
+      POSTGRES_PASSWORD: monsoon_dev
+      POSTGRES_DB: monsoon_dev
+    ports:
+      - "5433:5432"
+    volumes:
+      - monsoon_pgdata:/var/lib/postgresql/data
+
+volumes:
+  monsoon_pgdata:

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>products.js scratch test</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 1.5rem; max-width: 720px; }
+    li { padding: .5rem 0; border-bottom: 1px solid #eee; }
+    .meta { color: #555; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>products.js — smoke test</h1>
+  <p id="summary" class="meta">loading…</p>
+  <ul id="list" role="list"></ul>
+
+  <script type="module">
+    // [SCRATCH FILE — delete before shipping]
+    // Imports must use a full path from this file's location.
+    // This works because Live Server serves over http:// not file://.
+    import {
+      PRODUCTS, CATEGORIES, LKR_PER_USD,
+      getById, getFeatured, getByCategory, getCategoryLabel,
+    } from './assets/js/data/products.js';
+
+    // --- Structure checks ---
+    console.assert(PRODUCTS.length === 10, 'expected 10 products');
+    console.assert(CATEGORIES.length === 4, 'expected 4 categories');
+    console.assert(new Set(PRODUCTS.map(p => p.id)).size === 10, 'duplicate ids!');
+
+    // --- Render one line per product ---
+    const list = document.getElementById('list');
+    for (const p of PRODUCTS) {
+      const usd = Math.round(p.priceLKR / LKR_PER_USD);
+      const li = document.createElement('li');
+      li.innerHTML =
+        `<strong>${p.name}</strong> ` +
+        `<span class="meta">— ${getCategoryLabel(p.category)} · ` +
+        `Rs ${p.priceLKR.toLocaleString('en-LK')} ` +
+        `(≈ $${usd}) · featured: ${p.featured} · badge: ${p.badge ?? '—'}</span>`;
+      list.appendChild(li);
+    }
+
+    document.getElementById('summary').textContent =
+      `${PRODUCTS.length} products · ${CATEGORIES.length} categories · ` +
+      `${getFeatured().length} featured · ` +
+      `getById('gale-tee') → ${getById('gale-tee')?.name ?? 'NOT FOUND'}`;
+  </script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Monsoon — Performance for the wet tropics</title>
+  <meta name="description" content="Performance sportswear engineered for 32°C and 90% humidity." />
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛆</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="site-brand">Monsoon</a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a class="site-nav__link" href="shop.html">Shop</a>
+        <a class="site-nav__link" href="lookbook.html">Lookbook</a>
+        <a class="site-nav__link" href="about.html">Story</a>
+        <a class="site-nav__link" href="contact.html">Contact</a>
+      </nav>
+      <div class="site-header__actions">
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span aria-hidden="true">☰</span></button>
+        <button class="cart-trigger" aria-label="Open cart" aria-haspopup="dialog" data-cart-open>Cart <span class="cart-trigger__count" data-cart-count>0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. MASSIVE HERO -->
+    <!-- Add your mountain/rain image to the background-image URL -->
+    <section class="hero-v2" style="background-image: url('/img/index/hero.jpeg');">
+      <div class="hero-v2__content" data-reveal>
+        <h1 class="hero-v2__title">Built For<br>The Wild.</h1>
+        <p style="font-size: 1.25rem; color: #ccc; margin-top: var(--space-4); max-width: 40ch; margin-inline: auto;">Performance sportswear engineered for the wet tropics.</p>
+      </div>
+    </section>
+
+    <!-- 2. TALL CATEGORY CARDS -->
+    <section class="category-section container">
+      <div class="category-header">
+        <p class="eyebrow">Explore the Collections</p>
+        <a href="shop.html" class="btn btn--secondary" style="min-height: 32px; padding: 0 12px; font-size: 12px;">Shop By Category</a>
+      </div>
+      
+      <div class="category-grid-v2">
+        <!-- RUN -->
+        <a href="shop.html?category=run" class="category-card" data-reveal>
+          <img src="/img/lookbook/LB_07.jpeg" class="category-card__img" alt="Run collection" loading="lazy">
+          <div class="category-card__content">
+            <h3 class="category-card__title">Run</h3>
+            <span class="category-card__btn">Shop Now</span>
+          </div>
+        </a>
+        
+        <!-- TRAIN -->
+        <a href="shop.html?category=train" class="category-card" data-reveal>
+          <img src="/img/lookbook/LB_09.jpeg" class="category-card__img" alt="Train collection" loading="lazy">
+          <div class="category-card__content">
+            <h3 class="category-card__title">Train</h3>
+            <span class="category-card__btn">Shop Now</span>
+          </div>
+        </a>
+
+        <!-- COURT -->
+        <a href="shop.html?category=court" class="category-card" data-reveal>
+          <img src="/img/lookbook/LB_05.jpeg" class="category-card__img" alt="Court collection" loading="lazy">
+          <div class="category-card__content">
+            <h3 class="category-card__title">Court</h3>
+            <span class="category-card__btn">Shop Now</span>
+          </div>
+        </a>
+
+        <!-- RECOVERY -->
+        <a href="shop.html?category=recovery" class="category-card" data-reveal>
+          <img src="/img/lookbook/LB_08.jpeg" class="category-card__img" alt="Recovery collection" loading="lazy">
+          <div class="category-card__content">
+            <h3 class="category-card__title">Recovery</h3>
+            <span class="category-card__btn">Shop Now</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. PROVEN CLASSICS GRID -->
+    <section class="section container" style="text-align: center;">
+      <div style="margin-bottom: var(--space-7);" data-reveal>
+        <h2 style="font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); color: #fff;">Our Proven Classics</h2>
+        <p style="color: var(--color-text-muted); margin-top: var(--space-2);">The highly rated equipment trusted by athletes worldwide.</p>
+      </div>
+      
+      <div class="product-grid" id="featured-grid" style="text-align: left;"></div>
+    </section>
+
+    <!-- 4. SPLIT SCREEN CTA -->
+    <section class="split-cta" data-reveal>
+      <div class="split-cta__left">
+        <p class="eyebrow" style="color: var(--color-orange);">Monsoon Testing</p>
+        <h2>Conquer Every Horizon.</h2>
+        <p style="color: var(--color-text-muted); margin: var(--space-4) 0; max-width: 40ch;">Engineered to withstand the elements and elevate your wilderness experience.</p>
+        <div>
+          <a href="shop.html" class="btn btn--primary">Shop Now</a>
+        </div>
+      </div>
+      <!-- Add a sharp, clear image here (like people hiking) -->
+      <div class="split-cta__right" style="background-image: url('/img/index/cta.jpeg');"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <p class="site-footer__brand">Monsoon</p>
+          <p class="site-footer__tagline">Performance gear engineered for 32°C and 90% humidity. Tested in Colombo, Kandy and the Knuckles Range.</p>
+        </div>
+        <div>
+          <p class="site-footer__col-title">Shop</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="shop.html?category=run">Run</a></li>
+            <li><a href="shop.html?category=train">Train</a></li>
+            <li><a href="shop.html?category=court">Court</a></li>
+            <li><a href="shop.html?category=recovery">Recovery</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__col-title">Brand</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="about.html">Story</a></li>
+            <li><a href="lookbook.html">Lookbook</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__col-title">Contact</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="contact.html">Enquiries</a></li>
+            <li><a href="contact.html#faq">FAQs</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>© 2025 Monsoon. A fictional brand, built as a portfolio project.</p>
+        <p>Colombo · Sri Lanka</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="assets/js/ui.js"></script>
+  <script type="module">
+    import { getFeatured } from './assets/js/data/products.js';
+    import { formatPrice } from './assets/js/modules/format.js';
+
+    // Render the featured product grid dynamically from the API
+    const grid = document.getElementById('featured-grid');
+    for (const p of getFeatured()) {
+      const { lkr, usd } = formatPrice(p);
+      const card = document.createElement('article');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <a class="product-card__link" href="product.html?id=${encodeURIComponent(p.id)}">
+          <div class="product-card__media">
+            ${p.badge ? `<span class="badge badge--accent product-card__badge">${p.badge}</span>` : ''}
+            <img class="product-card__img" src="${p.images[0].src}" alt="${p.images[0].alt}" loading="lazy" />
+          </div>
+          <div class="product-card__info">
+            <h3 class="product-card__title">${p.name}</h3>
+            <p class="product-card__meta">${p.shortDesc}</p>
+            <p class="product-card__price">${lkr} <span class="product-card__price-usd">${usd}</span></p>
+          </div>
+        </a>`;
+      grid.appendChild(card);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+/* ==========================================================================
+   MONSOON — layout.css
+   Page container, section rhythm, header shell, footer shell.
+   No components here (see components.css). No colours beyond tokens.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------
+   1. CONTAINER
+   The single page-width ruler. Every section's content sits inside it.
+   ------------------------------------------------------------------ */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+/* ------------------------------------------------------------------
+   2. SECTION RHYTHM
+   Every page-level <section> uses one of these three. No raw padding.
+   ------------------------------------------------------------------ */
+.section {
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+.section--tight { padding-block: clamp(2rem, 5vw, 4rem); }
+.section--loose { padding-block: clamp(4rem, 12vw, 8rem); }
+
+.section--alt  { background: var(--color-surface-alt); }
+.section--dark {
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+}
+.section--dark .eyebrow { color: var(--color-action); }
+.section--dark a { color: var(--color-text-inverse); }
+
+/* A standard "eyebrow + heading + lede" block that appears at the top
+   of most sections. Constrained to the reading measure. */
+.section__head {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-7);
+  max-width: var(--measure);
+}
+.section__head h2 { margin-top: var(--space-2); }
+
+/* ------------------------------------------------------------------
+   3. HEADER SHELL
+   Sticky, blurred, bordered. Heights and z-index come from tokens.
+   The mobile nav is hidden by default; JS adds .is-open to reveal it.
+   ------------------------------------------------------------------ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);                     /* fallback */
+  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  width: 100%;
+}
+
+.site-brand {
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  font-size: 1.25rem;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.site-brand:hover { text-decoration: none; }
+
+.site-nav {
+  display: none;                                   /* hidden on mobile */
+  gap: var(--space-6);
+}
+.site-nav.is-open {
+  /* JS toggles .is-open + aria-expanded on the button in Phase 2.
+     On mobile this becomes a full-screen panel. */
+  display: flex;
+  position: fixed;
+  inset: var(--header-h) 0 0 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-6) var(--container-pad);
+  background: var(--color-bg);
+  gap: var(--space-5);
+  overflow-y: auto;
+}
+
+.site-nav__link {
+  color: var(--color-text);
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.site-nav__link:hover { color: var(--color-emphasis); text-decoration: none; }
+.site-nav__link[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.nav-toggle {
+  display: inline-flex;                            /* visible on mobile */
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-text);
+}
+
+/* Cart button in the header — real wiring in Phase 2 */
+.cart-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+.cart-trigger__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+}
+
+/* Desktop: show nav, hide hamburger */
+@media (min-width: 768px) {
+  .site-nav {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+    background: transparent;
+    inset: auto;
+    overflow: visible;
+  }
+  .nav-toggle { display: none; }
+}
+
+/* ------------------------------------------------------------------
+   4. FOOTER SHELL
+   ------------------------------------------------------------------ */
+.site-footer {
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  padding-block: var(--space-8) var(--space-5);
+  margin-top: var(--space-10);
+}
+.site-footer a {
+  color: var(--color-text-inverse);
+  text-decoration: none;
+}
+.site-footer a:hover { text-decoration: underline; }
+
+.site-footer__grid {
+  display: grid;
+  gap: var(--space-7);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  .site-footer__grid {
+    grid-template-columns: 2fr repeat(3, 1fr);
+  }
+}
+
+.site-footer__brand {
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  font-size: 1.5rem;
+  letter-spacing: var(--tracking-tight);
+  margin-bottom: var(--space-3);
+}
+.site-footer__tagline {
+  color: rgba(244, 240, 232, 0.7);
+  max-width: 34ch;
+  font-size: var(--text-small);
+}
+
+.site-footer__col-title {
+  font-size: var(--text-eyebrow);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: rgba(244, 240, 232, 0.6);
+  margin-bottom: var(--space-3);
+}
+.site-footer__links {
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  font-size: var(--text-small);
+}
+
+.site-footer__bottom {
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(244, 240, 232, 0.15);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-small);
+  color: rgba(244, 240, 232, 0.6);
+}

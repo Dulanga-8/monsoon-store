@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Story — Monsoon</title>
+  <meta name="description" content="Why Monsoon exists: gear engineered for the temperatures we actually train in." />
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛆</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="site-brand">Monsoon</a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a class="site-nav__link" href="shop.html">Shop</a>
+        <a class="site-nav__link" href="lookbook.html">Lookbook</a>
+        <a class="site-nav__link" href="about.html" aria-current="page">Story</a>
+        <a class="site-nav__link" href="contact.html">Contact</a>
+      </nav>
+      <div class="site-header__actions">
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <span aria-hidden="true">☰</span>
+        </button>
+        <button class="cart-trigger" aria-label="Open cart" aria-haspopup="dialog" data-cart-open>
+          Cart <span class="cart-trigger__count" data-cart-count>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. MASSIVE FULL-WIDTH HERO -->
+    <section class="hero section" 
+             style="background-image: linear-gradient(rgba(10,10,10,0.5), rgba(10,10,10,0.9)), url('/img/story/hero_ab.jpeg'); 
+                    background-size: cover; 
+                    background-position: center;
+                    min-height: 85vh; 
+                    display: flex; 
+                    align-items: center;">
+      <div class="container" data-reveal>
+        <p class="eyebrow">Our Story</p>
+        <h1 class="text-hero" style="max-width: 15ch;">We got tired<br>of training wet.</h1>
+        <p class="hero__lede">
+          Monsoon started with two Colombo runners and a very ordinary problem: every piece of performance gear we bought was designed for a climate we don't live in.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. SPLIT SCREEN: IMAGE LEFT, TEXT RIGHT -->
+    <section class="section">
+      <div class="container">
+        <div class="split-grid">
+          <div class="split-image" data-reveal>
+            <!-- Replace with your favourite AI image -->
+            <img src="/img/story/problem_ab.jpeg" alt="Athlete training in Colombo" loading="lazy" />
+          </div>
+          <div class="split-text" data-reveal>
+            <p class="eyebrow">The Problem</p>
+            <h2>15°C and 40°C are not the same sport.</h2>
+            <p>A running tee designed for a London morning at 15°C is optimised to hold warmth and move moisture slowly. At 32°C in Colombo, that same tee is a wet towel by kilometre four. The failure isn't the brand — it's the assumption baked into the entire category.</p>
+            <p>We spent a year measuring. Sweat rates. Dry times. Fabric weight at the moment a piece stops working.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SPLIT SCREEN: TEXT LEFT, IMAGE RIGHT (REVERSED) -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="split-grid split-grid--reverse">
+          <div class="split-text" data-reveal>
+            <p class="eyebrow">The Method</p>
+            <h2>Every piece ships with a conditions spec.</h2>
+            <p>Because "breathable" is a marketing word and "145 gsm, dries in 18 minutes at 32°C and 88% humidity, tested at Galle Face Green" is a claim you can verify.</p>
+            <p>That's the whole idea: we tell you what a piece is for, in numbers, with the place we tested it. If it doesn't work for you, the spec will tell you why.</p>
+            <a href="shop.html" class="btn btn--primary" style="align-self: flex-start; margin-top: var(--space-3);">Shop the drop</a>
+          </div>
+          <div class="split-image" data-reveal>
+            <!-- Replace with your favourite AI image -->
+            <img src="/img/story/method.jpeg" alt="Knuckles Range testing" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HUGE BOLD NUMBERS -->
+    <section class="section">
+      <div class="container">
+        <div class="stats-grid" data-reveal>
+          <div class="stat-item">
+            <span class="stat-number">2024</span>
+            <span class="stat-label">Founded</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">6</span>
+            <span class="stat-label">Test Sites</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">10</span>
+            <span class="stat-label">Core Pieces</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Tropical</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <p class="site-footer__brand">Monsoon</p>
+          <p class="site-footer__tagline">Performance gear engineered for 32°C and 90% humidity. Tested in Colombo, Kandy and the Knuckles Range.</p>
+        </div>
+        <div>
+          <p class="site-footer__col-title">Shop</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="shop.html?category=run">Run</a></li>
+            <li><a href="shop.html?category=train">Train</a></li>
+            <li><a href="shop.html?category=court">Court</a></li>
+            <li><a href="shop.html?category=recovery">Recovery</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__col-title">Brand</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="about.html">Story</a></li>
+            <li><a href="lookbook.html">Lookbook</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__col-title">Contact</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="contact.html">Enquiries</a></li>
+            <li><a href="contact.html#faq">FAQs</a></li>
+            <li><a href="#">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>© 2025 Monsoon. A fictional brand, built as a portfolio project.</p>
+        <p>Colombo · Sri Lanka</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="assets/js/ui.js"></script>
+</body>
+</html>

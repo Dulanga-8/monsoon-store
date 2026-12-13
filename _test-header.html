@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Header + format.js scratch test</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============================================================
+       [TEMPLATE] Site header — copy this block into every page.
+       Only the aria-current="page" attribute changes per page.
+       ============================================================ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="site-brand">Monsoon</a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a class="site-nav__link" href="shop.html">Shop</a>
+        <a class="site-nav__link" href="lookbook.html">Lookbook</a>
+        <a class="site-nav__link" href="about.html">Story</a>
+        <a class="site-nav__link" href="contact.html">Contact</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <button
+          class="nav-toggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="site-nav">
+          <span aria-hidden="true">☰</span>
+        </button>
+        <button
+          class="cart-trigger"
+          aria-label="Open cart"
+          aria-haspopup="dialog"
+          data-cart-open>
+          Cart <span class="cart-trigger__count" data-cart-count>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- [TEMPLATE END] -->
+
+  <main id="main" class="container section">
+    <p class="eyebrow">Scratch test — files 2 & 3</p>
+    <h1 class="text-hero" style="margin-top: var(--space-2);">Price formatting</h1>
+    <p class="prose" style="margin-top: var(--space-4);">
+      If you can read this paragraph at a comfortable measure and the prices
+      below show both LKR and USD, format.js is working.
+    </p>
+
+    <ul id="price-list" role="list" style="margin-top: var(--space-5); list-style: none; padding: 0;"></ul>
+  </main>
+
+  <!-- ============================================================
+       [TEMPLATE] Site footer — copy into every page.
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <p class="site-footer__brand">Monsoon</p>
+          <p class="site-footer__tagline">
+            Performance gear engineered for 32°C and 90% humidity. Tested in
+            Colombo, Kandy and the Knuckles Range.
+          </p>
+        </div>
+        <div>
+          <p class="site-footer__col-title">Shop</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="shop.html?category=run">Run</a></li>
+            <li><a href="shop.html?category=train">Train</a></li>
+            <li><a href="shop.html?category=court">Court</a></li>
+            <li><a href="shop.html?category=recovery">Recovery</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__col-title">Brand</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="about.html">Story</a></li>
+            <li><a href="lookbook.html">Lookbook</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__col-title">Contact</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="contact.html">Enquiries</a></li>
+            <li><a href="contact.html#faq">FAQs</a></li>
+            <li><a href="#">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>© 2025 Monsoon. A fictional brand, built as a portfolio project.</p>
+        <p>Colombo · Sri Lanka</p>
+      </div>
+    </div>
+  </footer>
+  <!-- [TEMPLATE END] -->
+
+  <script type="module">
+    import { PRODUCTS } from './assets/js/data/products.js';
+    import { formatLKR, formatUSDApprox, formatPrice, pluralize } from './assets/js/modules/format.js';
+    import './assets/js/ui.js';  // side-effect: initNav runs on load
+
+    const list = document.getElementById('price-list');
+    for (const p of PRODUCTS) {
+      const { lkr, usd } = formatPrice(p);
+      const li = document.createElement('li');
+      li.style.cssText =
+        'padding: .75rem 0; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; gap: 1rem;';
+      li.innerHTML =
+        `<span><strong>${p.name}</strong></span>` +
+        `<span>${lkr} <span style="color: var(--color-text-muted)">${usd}</span></span>`;
+      list.appendChild(li);
+    }
+
+    // Sanity checks printed on the page — no console needed
+    const checks = [
+      ['formatLKR(9500)', formatLKR(9500), 'Rs 9,500'],
+      ['formatLKR(3900)', formatLKR(3900), 'Rs 3,900'],
+      ['formatUSDApprox(9500)', formatUSDApprox(9500), '≈ $31'],
+      ['formatUSDApprox(24500)', formatUSDApprox(24500), '≈ $80'],
+      ['pluralize(1, "item")', pluralize(1, 'item'), '1 item'],
+      ['pluralize(3, "item")', pluralize(3, 'item'), '3 items'],
+    ];
+
+    const box = document.createElement('div');
+    box.style.cssText =
+      'margin-top: 2rem; padding: 1rem; border: 1px dashed var(--color-border); border-radius: 6px; font-family: var(--font-body); font-size: 14px;';
+    box.innerHTML =
+      '<p class="eyebrow" style="margin-bottom:.5rem;">Assertions</p>' +
+      checks.map(([label, got, want]) => {
+        const ok = got === want;
+        return `<div>${ok ? '✓' : '✗'} <code>${label}</code> → <code>${got}</code>${ok ? '' : ` <em>(expected ${want})</em>`}</div>`;
+      }).join('');
+    list.after(box);
+  </script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+/* ==========================================================================
+   MONSOON — tokens.css
+   The single source of truth for colour, type, spacing, radius, motion.
+   RULE: no other file may contain a raw hex code or a hard-coded px value
+   for these concerns. Components reference the SEMANTIC layer only.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------
+     1. RAW PALETTE (Layered Dark)
+     ------------------------------------------------------------------ */
+  /* Backgrounds */
+  --palette-black:        #0A0A0A;  /* Deep charcoal (Main background) */
+  --palette-dark-grey:    #171717;  /* Lighter charcoal (For alt sections/cards) */
+  --palette-dark-teal:    #0D1A1A;  /* Very dark green/teal (For Hero/Footer) */
+  
+  /* Text (ONLY white and grey) */
+  --palette-white:        #FFFFFF;  /* Pure white */
+  --palette-grey:         #A1A1A1;  /* Muted grey for secondary text */
+  
+  /* Borders & Accents */
+  --palette-border:       #2A2A2A;  /* Subtle dark borders */
+  --palette-orange:       #FF4B1F;  /* Accent / Buttons */
+  --palette-orange-dark:  #D63A12;  /* Hover state */
+  --palette-teal:         #4A9B9F;  /* Secondary accent (eyebrows) */
+
+  /* ------------------------------------------------------------------
+     2. SEMANTIC COLOUR TOKENS
+     ------------------------------------------------------------------ */
+  --color-bg:             var(--palette-black);
+  --color-surface-alt:    var(--palette-dark-grey); 
+  --color-surface-deep:   var(--palette-dark-teal); /* NEW: For Hero & Footer */
+  
+  --color-text:           var(--palette-white);
+  --color-text-muted:     var(--palette-grey);
+  
+  --color-action:         var(--palette-orange);
+  --color-action-hover:   var(--palette-orange-dark);
+  --color-on-action:      var(--palette-white); /* White text on orange button */
+  
+  --color-emphasis:       var(--palette-teal);
+  --color-border:         var(--palette-border);
+  --color-focus:          var(--palette-orange);
+
+  /* ------------------------------------------------------------------
+     3. TYPOGRAPHY
+     Display = Archivo (wide, technical). Body = Inter (screen-legible).
+     clamp() makes the type scale fluid: it grows with viewport width
+     between a min and max, so we need fewer breakpoints.
+     Format: clamp(MIN, PREFERRED, MAX)
+     ------------------------------------------------------------------ */
+  --font-display: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-body:    "Inter", system-ui, -apple-system, sans-serif;
+
+  --text-hero:    clamp(3rem, 9vw, 6.5rem);   /* 48px → 104px */
+  --text-h2:      clamp(2rem, 4.5vw, 2.75rem);
+  --text-h3:      clamp(1.25rem, 2.5vw, 1.5rem);
+  --text-body:    1rem;      /* 16px */
+  --text-small:   0.875rem;  /* 14px */
+  --text-eyebrow: 0.75rem;   /* 12px, always uppercase + tracked */
+
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     800;
+
+  --leading-tight:  0.92;  /* hero only — display type needs it */
+  --leading-snug:   1.05;
+  --leading-normal: 1.6;   /* body copy */
+
+  --tracking-tight:  -0.03em;  /* big display type looks too loose without */
+  --tracking-normal: 0;
+  --tracking-wide:   0.14em;   /* eyebrows */
+
+  --measure: 68ch;  /* max line length for readable paragraphs */
+
+  /* ------------------------------------------------------------------
+     4. SPACING — 4px base scale.
+     Only these values exist. If you need a gap, pick one of these.
+     ------------------------------------------------------------------ */
+  --space-1:  0.25rem;  /*  4px */
+  --space-2:  0.5rem;   /*  8px */
+  --space-3:  0.75rem;  /* 12px */
+  --space-4:  1rem;     /* 16px */
+  --space-5:  1.5rem;   /* 24px */
+  --space-6:  2rem;     /* 32px */
+  --space-7:  3rem;     /* 48px */
+  --space-8:  4rem;     /* 64px */
+  --space-9:  6rem;     /* 96px */
+  --space-10: 8rem;     /* 128px */
+
+  /* ------------------------------------------------------------------
+     5. RADIUS
+     Sharp-ish corners read premium. Pills are reserved for badges only.
+     ------------------------------------------------------------------ */
+  --radius-sm:   2px;    /* buttons, inputs */
+  --radius-md:   6px;    /* cards, drawer   */
+  --radius-pill: 999px;  /* badges          */
+
+  /* ------------------------------------------------------------------
+     6. MOTION
+     Durations + easings. Every transition in the project uses these.
+     --ease-out is a "decelerate" curve: fast start, gentle finish —
+     feels responsive rather than floaty.
+     ------------------------------------------------------------------ */
+  --dur-fast: 150ms;
+  --dur-mid:  250ms;
+  --dur-slow: 400ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ------------------------------------------------------------------
+     7. LAYOUT
+     ------------------------------------------------------------------ */
+  --container-max: 1240px;
+  --container-pad: clamp(1rem, 4vw, 2.5rem);  /* gutter: 16px → 40px */
+  --header-h: 72px;
+
+  /* Z-index scale — declared in ONE place so stacking order is never
+     a guessing game. Higher number = closer to the viewer. */
+  --z-header:  100;
+  --z-drawer:  200;
+  --z-overlay: 190;
+  --z-toast:   300;
+  --z-skip:    400;
+
+  /* Single shadow, used only by the cart drawer. Shadows are not a
+     decorative tool here — the design relies on borders instead. */
+  --shadow-drawer: -16px 0 48px rgba(15, 26, 28, 0.18);
+}

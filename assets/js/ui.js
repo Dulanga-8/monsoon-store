@@ -1,14 +1,9 @@
 /* ==========================================================================
    MONSOON — ui.js
-   Every shared behaviour for every page. Grows by adding an initialiser
-   and calling it at the bottom. Do NOT create a new module for each
-   widget — a single entry point keeps order and dependencies obvious.
+   Shared UI behaviour. Reveal/nav run immediately; cart drawer loads lazily
+   so a sleeping backend never blocks page visibility.
    ========================================================================== */
 
-import { subscribe, getCartSummary } from './modules/cart.js';
-import { formatLKR, formatUSDApprox, pluralize } from './modules/format.js';
-
-/* ----- Mobile nav (from File 3, unchanged) ----- */
 function initNav() {
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.querySelector('.site-nav');
@@ -34,11 +29,6 @@ function initNav() {
   });
 }
 
-/* ----- Cart drawer -----
-   Markup is injected once so every page gets it without copy-paste.
-   iner t on close removes it from tab order and screen readers — a
-   tab-order trap is not "hidden", and translateX alone wouldn't help
-   screen-reader users. */
 const DRAWER_HTML = `
   <div class="drawer-backdrop" data-cart-backdrop></div>
   <aside class="drawer" data-cart-drawer role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
@@ -50,7 +40,7 @@ const DRAWER_HTML = `
     <footer class="drawer__foot" data-cart-foot></footer>
   </aside>`;
 
-function initCartDrawer() {
+async function initCartDrawer() {
   document.body.insertAdjacentHTML('beforeend', DRAWER_HTML);
 
   const drawer = document.querySelector('[data-cart-drawer]');
@@ -62,7 +52,6 @@ function initCartDrawer() {
   if (!openBtn) return;
 
   let lastFocus = null;
-
   const setOpen = (open) => {
     drawer.classList.toggle('is-open', open);
     backdrop.classList.toggle('is-open', open);
@@ -85,9 +74,6 @@ function initCartDrawer() {
   drawer.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') return setOpen(false);
     if (e.key !== 'Tab') return;
-    /* Focus trap: cycle focus between first and last focusable element
-       inside the drawer. Without this, Tab escapes into the page behind
-       the modal, which is a WCAG 2.4.3 violation. */
     const focusables = drawer.querySelectorAll(
       'a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])'
     );
@@ -103,7 +89,9 @@ function initCartDrawer() {
     }
   });
 
-  /* Subscribe to cart updates → re-render drawer contents + header count. */
+  const { subscribe, updateQty, removeItem } = await import('./modules/cart.js');
+  const { formatLKR, formatUSDApprox, pluralize } = await import('./modules/format.js');
+
   subscribe(render);
 
   function render(summary) {
@@ -157,33 +145,28 @@ function initCartDrawer() {
         <span style="font-weight: var(--weight-bold);">${formatLKR(summary.subtotal)} <span style="font-size: var(--text-small); color: var(--color-text-muted); font-weight: var(--weight-regular);">${formatUSDApprox(summary.subtotal)}</span></span>
       </div>
       <a href="contact.html?enquiry=1" class="btn btn--primary btn--full" data-enquiry>Send as enquiry</a>
-      <p style="font-size: var(--text-small); color: var(--color-text-muted); text-align:center;">
+      <p style="font-size: var(--text-small); color: var(--color-text-muted); text-align: center;">
         No online checkout yet. Enquiries are answered by email.
       </p>`;
 
-    /* Delegated listeners: wire the buttons freshly rendered each cycle.
-       Using event delegation on a parent would be cheaper, but re-binding
-       per render is simpler to reason about at this size. */
     body.querySelectorAll('[data-inc]').forEach((b) => {
       b.addEventListener('click', () => {
         const line = summary.lines.find(l => lineMatches(l, b));
-        if (line) import('./modules/cart.js').then(m => m.updateQty(b.dataset.id, b.dataset.color || null, b.dataset.size || null, line.qty + 1));
+        if (line) updateQty(b.dataset.id, b.dataset.color || null, b.dataset.size || null, line.qty + 1);
       });
     });
     body.querySelectorAll('[data-dec]').forEach((b) => {
       b.addEventListener('click', () => {
         const line = summary.lines.find(l => lineMatches(l, b));
-        if (line) import('./modules/cart.js').then(m => m.updateQty(b.dataset.id, b.dataset.color || null, b.dataset.size || null, line.qty - 1));
+        if (line) updateQty(b.dataset.id, b.dataset.color || null, b.dataset.size || null, line.qty - 1);
       });
     });
     body.querySelectorAll('[data-remove]').forEach((b) => {
       b.addEventListener('click', () => {
-        import('./modules/cart.js').then(m => m.removeItem(b.dataset.id, b.dataset.color || null, b.dataset.size || null));
+        removeItem(b.dataset.id, b.dataset.color || null, b.dataset.size || null);
       });
     });
 
-    /* Enquiry handoff: stash the cart summary in sessionStorage (a fresh
-       page load will lose module state, so we can't just pass it around). */
     const enquiryBtn = foot.querySelector('[data-enquiry]');
     if (enquiryBtn) {
       enquiryBtn.addEventListener('click', () => {
@@ -204,10 +187,6 @@ function initCartDrawer() {
   }
 }
 
-/* ----- Scroll reveal -----
-   Adds .is-visible to any [data-reveal] as it enters the viewport.
-   CSS handles the transition; reduced-motion collapses it to 0.01ms
-   (see base.css) so this is safe for users who opt out of motion. */
 function initReveal() {
   const els = document.querySelectorAll('[data-reveal]');
   if (!els.length) return;
@@ -229,11 +208,10 @@ function initReveal() {
   els.forEach(el => io.observe(el));
 }
 
-/* ----- Boot ----- */
 function boot() {
   initNav();
-  initCartDrawer();
-  initReveal();
+  initReveal();       // run immediately, never blocked by API/cart
+  initCartDrawer();   // async; loads cart after
 }
 
 if (typeof document !== 'undefined') {
@@ -244,7 +222,6 @@ if (typeof document !== 'undefined') {
   }
 }
 
-/* Export the drawer open so product.js can auto-open it after add. */
 export function openCartDrawer() {
   const btn = document.querySelector('[data-cart-open]');
   if (btn) btn.click();

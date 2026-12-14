@@ -5,9 +5,11 @@ export const LKR_PER_USD = 305;
 let PRODUCTS = [];
 let CATEGORIES = [];
 
+console.log("⏳ Loading products — if backend was asleep, this can take up to 90–120s…");
+
 try {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
+  const timer = setTimeout(() => controller.abort(), 180000); // 3 minutes for cold start
 
   const [resProducts, resCategories] = await Promise.all([
     fetch(`${API_BASE}/products`, { signal: controller.signal }),
@@ -19,8 +21,9 @@ try {
 
   PRODUCTS = await resProducts.json();
   CATEGORIES = await resCategories.json();
+  console.log(`✅ Loaded ${PRODUCTS.length} products`);
 } catch (error) {
-  console.error("Failed to load products:", error);
+  console.error("❌ Failed to load products:", error);
 }
 
 export { PRODUCTS, CATEGORIES };

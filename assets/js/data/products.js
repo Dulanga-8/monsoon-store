@@ -4,7 +4,7 @@
    This file now fetches from the FastAPI backend running on port 8000.
    ========================================================================== */
 
-const API_BASE = "http://127.0.0.1:8000/api";
+const API_BASE = "https://monsoon-store-7b6f5.containers.snapdeploy.app";
 
 export const LKR_PER_USD = 305;
 

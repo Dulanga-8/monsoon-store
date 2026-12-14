@@ -61,7 +61,7 @@ export function initContact() {
       const originalText = submitBtn.textContent;
       submitBtn.textContent = 'Sending...';
 
-      const response = await fetch('http://127.0.0.1:8000/api/contact', {
+      const response = await fetch('https://monsoon-store-7b6f5.containers.snapdeploy.app/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, message })
